@@ -1076,7 +1076,7 @@ class SMSReminderApp(App):
     c_badb_dn = ListProperty(get_color_from_hex("#A93636"))
 
     dark = BooleanProperty(True)
-    auto_sms = BooleanProperty(True)
+    auto_sms = BooleanProperty(False)
     month = StringProperty("")
     status = StringProperty("Tayyor")
     n_total = NumericProperty(0)
@@ -1090,7 +1090,7 @@ class SMSReminderApp(App):
         set_db_path(os.path.join(self.user_data_dir, "smsreminder.db"))
         init_db()
         self.dark = get_setting("theme", "dark") == "dark"
-        self.auto_sms = get_setting("auto_sms", "1") == "1"
+        self.auto_sms = get_setting("auto_sms", "0") == "1"
         self.apply_theme()
         if platform in ("win", "linux", "macosx"):
             Window.size = (400, 760)            # desktopda telefon razmeri

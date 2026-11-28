@@ -5,7 +5,7 @@ package.domain = org.icdschool
 source.dir = .
 source.include_exts = py
 version = 1.0
-requirements = python3,kivy==2.3.0,sqlite3,pyjnius,openpyxl,et_xmlfile
+requirements = python3,kivy==2.3.0,pyjnius,openpyxl,et_xmlfile
 orientation = portrait
 android.permissions = SEND_SMS
 android.archs = arm64-v8a

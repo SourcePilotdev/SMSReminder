@@ -28,6 +28,15 @@ jobs:
           python -m pip install --upgrade pip
           pip install buildozer setuptools cython==0.29.34
 
+      - name: Prepare Android SDK
+        run: |
+          # 1-urinish: SDK yuklanadi, keyin xato bilan to'xtashi kutiladi
+          buildozer -v android debug || true
+          # barqaror build-tools ni qo'lda o'rnatamiz
+          SDK="$HOME/.buildozer/android/platform/android-sdk"
+          printf 'y\n%.0s' {1..30} | "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" "build-tools;34.0.0"
+          ls "$SDK/build-tools"
+
       - name: Build APK
         run: buildozer -v android debug
 
